@@ -1,0 +1,161 @@
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+  scroll-padding-top: 2rem;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* custom scroll bar */
+html::-webkit-scrollbar {
+  width: 0.5rem;
+  background-color: var(--text-color);
+}
+html::-webkit-scrollbar-thumb {
+  background-color: var(--main-color);
+  border-radius: 5rem;
+}
+/* custom scroll bar */
+:root {
+  --main-color:#ff2c1f;
+  --text-color:#020307;
+  --bg-color:#fff;
+}
+section {
+  padding: 4.5rem 1.5rem;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* Navbar */
+header{
+  transition: 0.5s;
+  -webkit-transition: 0.5s;
+  -moz-transition: 0.5s;
+  -ms-transition: 0.5s;
+  -o-transition: 0.5s;
+}
+header nav ul li a{
+  position: relative;
+  padding-bottom: 4px;
+  display: inline-block;
+  color: var(--main-color)!important;
+}
+
+header nav ul li a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background-color: var(--main-color);
+  transition: 0.3s ease-in-out;
+}
+
+header nav ul li a:hover::after {
+  width: 100%;
+}
+
+header nav .logo {
+  color: var(--bg-color);
+}
+
+header nav.shadow{
+  background-color: var(--bg-color);
+  transition: 0.5s;
+}
+header nav.shadow .logo{
+  color: var(--text-color);
+  transition: 0.3s ease-in-out;
+}
+header nav.shadow ul li a{
+  color: var(--text-color)!important;
+  transition: 0.3s ease-in-out;
+}
+
+@media (max-width: 991px) {
+  header nav ul li a{
+    color: var(--text-color)!important;
+    background-color: var(--bg-color)!important;
+  }
+  header button {
+    color: var(--bg-color)!important;
+    background-color: var(--bg-color)!important;
+  }
+}
+
+/* Home */
+.home {
+  width: 100%;
+  min-height: 100vh;
+  background-image: url(../img/home3.jpg);
+  background-position: center;
+  background-size: cover;
+  position: relative;
+}
+.home .home-text h2{
+  font-size: clamp(1rem,8vw,4rem);
+}
+
+/* Movies & Coming Soon */
+
+.movies .box,
+.coming .box{
+  max-width: 250px;
+  min-width: 250px;
+}
+.movies .box-img,
+.coming .box-img{
+  height: 270px;
+  margin: auto;
+}
+.movies .box-img img,
+.coming .box-img img{
+  transition: 0.2s all linear;;
+}
+.movies .box-img img:hover,
+.coming .box-img img:hover{
+  box-shadow: 0 0 10px var(--main-color);
+  transform:translateY(-10px);
+  cursor: pointer;
+}
+.movies .box h6,span,
+.coming .box h6,span{
+  font-size: 13px;
+}
+
+/* footer */
+.footer .social-icons a{
+  width: 55px;
+  height: 55px;
+  border: 4px solid rgb(2, 3, 7, 0.4);
+  background-color: var(--bg-color);
+}
+.footer .social-icons a i{
+  transition: 0.2s all linear;
+  -webkit-transition: 0.2s all linear;
+  -moz-transition: 0.2s all linear;
+  -ms-transition: 0.2s all linear;
+  -o-transition: 0.2s all linear;
+}
+.footer .social-icons a:hover i{
+  color:var(--bg-color);
+}
+.footer .social-icons a:hover{
+  background: var(--main-color);
+}
+
+@media (max-width: 410px) {
+  .footer div{
+    margin: auto;
+  }
+}
+
